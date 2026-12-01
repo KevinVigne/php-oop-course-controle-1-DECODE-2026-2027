@@ -163,7 +163,7 @@ class ContactController extends AbstractController
 
     private function getFilename(Request $request): string
     {
-        return basename(substr($request->getUri(), strlen('/contact/')));
+        return basename(urldecode(substr($request->getUri(), strlen('/contact/'))));
     }
 
     private function getContactPath(string $filename): string
